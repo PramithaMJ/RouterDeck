@@ -71,7 +71,7 @@ jobs:
           export CSC_IDENTITY_AUTO_DISCOVERY=false
           npm run prepare-web
           npx electron-builder ${{ matrix.target }} --publish never
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ matrix.os }}
           path: |
@@ -115,7 +115,7 @@ jobs:
           else
             zip -9 ../../"${{ matrix.name }}.zip" "${{ matrix.name }}"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
           path: |
